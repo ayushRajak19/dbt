@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBT Scholarship Awareness Portal - Know the Difference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --info: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 25px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 5% 100px;
+            text-align: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: slideDown 0.8s ease;
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 1rem;
+            animation: slideDown 0.8s ease 0.2s backwards;
+        }
+
+        .hero .tagline {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease 0.4s backwards;
+        }
+
+        /* Alert Banner */
+        .alert-banner {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 6px solid var(--warning);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            margin: 2rem auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .alert-banner h3 {
+            color: #92400e;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .alert-banner p {
+            color: #78350f;
+            font-size: 1.05rem;
+        }
+
+        /* Main Difference Section */
+        .difference-section {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Comparison Cards */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .comparison-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .comparison-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(to right, var(--info), var(--primary));
+        }
+
+        .comparison-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .comparison-card.wrong {
+            background: linear-gradient(to bottom, #fff 0%, #fef2f2 100%);
+        }
+
+        .comparison-card.wrong::before {
+            background: linear-gradient(to right, var(--danger), #dc2626);
+        }
+
+        .comparison-card.right {
+            background: linear-gradient(to bottom, #fff 0%, #f0fdf4 100%);
+        }
+
+        .comparison-card.right::before {
+            background: linear-gradient(to right, var(--success), #059669);
+        }
+
+        .card-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .card-description {
+            color: var(--gray);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .feature-list li {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: rgba(99, 102, 241, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .comparison-card.wrong .feature-list li {
+            background: rgba(239, 68, 68, 0.05);
+            border-left-color: var(--danger);
+        }
+
+        .comparison-card.right .feature-list li {
+            background: rgba(16, 185, 129, 0.05);
+            border-left-color: var(--success);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: center;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .status-badge.incomplete {
+            background: linear-gradient(135deg, #fee2e2, #fca5a5);
+            color: #991b1b;
+        }
+
+        .status-badge.complete {
+            background: linear-gradient(135deg, #d1fae5, #6ee7b7);
+            color: #065f46;
+        }
+
+        /* Steps Section */
+        .steps-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            padding: 80px 5%;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        .step-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .step-card p {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .problem-impact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .impact-card {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 6px solid var(--danger);
+            transition: transform 0.3s;
+        }
+
+        .impact-card:hover {
+            transform: scale(1.03);
+        }
+
+        .impact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card h3 {
+            color: #991b1b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .impact-card p {
+            color: #7f1d1d;
+            font-size: 1.05rem;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            padding: 80px 5%;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--success);
+            transition: all 0.3s;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.15);
+        }
+
+        .solution-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .solution-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .solution-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .solution-card ul {
+            list-style: none;
+            color: var(--gray);
+        }
+
+        .solution-card ul li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .solution-card ul li:before {
+            content: "✓ ";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .resource-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .resource-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 45px rgba(0,0,0,0.3);
+        }
+
+        .resource-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+        }
+
+        /* Awareness Channels */
+        .awareness-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 80px 5%;
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .channel-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .channel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .channel-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .channel-card h4 {
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .channel-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            background: var(--light);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .faq-answer {
+            color: var(--gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .comparison-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <span>🎓</span>
+                DBT Awareness Portal
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#difference">The Difference</a></li>
+                <li><a href="#steps">How to Enable</a></li>
+                <li><a href="#awareness">Awareness</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Know the Difference, Get Your Scholarship</h1>
+        <p class="subtitle">Understanding Aadhaar-Linked vs DBT-Enabled Bank Accounts</p>
+        <p class="tagline">A Government of India Initiative for SC/ST Students - Pre & Post-Matric Scholarships</p>
+
+        <div class="alert-banner">
+            <h3>⚠️ Critical Information for Students</h3>
+            <p>Having an Aadhaar-linked bank account DOES NOT mean you have a DBT-enabled account. Learn the difference to avoid scholarship payment delays!</p>
+        </div>
+    </section>
+
+    <!-- Main Difference Section -->
+    <section id="difference" class="difference-section">
+        <div class="container">
+            <h2 class="section-title">The Critical Difference</h2>
+            <p class="section-subtitle">Understanding these two concepts is essential for receiving your scholarship on time</p>
+
+            <div class="comparison-container">
+                <!-- Aadhaar Linked Card -->
+                <div class="comparison-card wrong">
+                    <div class="card-icon">🔗</div>
+                    <h3 class="card-title">Aadhaar-Linked Account</h3>
+                    <p class="card-description">Your Aadhaar number is connected to your bank account, but this alone is NOT enough for scholarship payments</p>
+                    
+                    <ul class="feature-list">
+                        <li><strong>What it means:</strong> Your bank knows your Aadhaar number</li>
+                        <li><strong>Process:</strong> You submitted Aadhaar at bank branch</li>
+                        <li><strong>Verification:</strong> Bank updated their records</li>
+                        <li><strong>Status:</strong> Internal bank linkage only</li>
+                    </ul>
+
+                    <div class="status-badge incomplete">
+                        ❌ NOT ENOUGH for Scholarship
+                    </div>
+                </div>
+
+                <!-- DBT Enabled Card -->
+                <div class="comparison-card right">
+                    <div class="card-icon">✅</div>
+                    <h3 class="card-title">DBT-Enabled Account</h3>
+                    <p class="card-description">Your account is registered with NPCI (National Payments Corporation of India) and ready to receive government benefits directly</p>
+                    
+                    <ul class="feature-list">
+                        <li><strong>What it means:</strong> Government can send money directly</li>
+                        <li><strong>Process:</strong> NPCI mapping completed</li>
+                        <li><strong>Verification:</strong> Registered in Central DBT system</li>
+                        <li><strong>Status:</strong> Scholarship-ready account</li>
+                    </ul>
+
+                    <div class="status-badge complete">
+                        ✓ READY for Scholarship Payments
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Impact -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">Why This Matters</h2>
+            <p class="section-subtitle">The real impact of not having DBT-enabled accounts</p>
+
+            <div class="problem-impact">
+                <div class="impact-card">
+                    <div class="impact-icon">⏰</div>
+                    <h3>Payment Delays</h3>
+                    <p>Students wait months for scholarships because their accounts are not DBT-enabled, affecting their education and daily expenses</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">😰</div>
+                    <h3>Financial Stress</h3>
+                    <p>Families struggle to pay fees and expenses while waiting for delayed scholarship disbursements</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">📚</div>
+                    <h3>Education at Risk</h3>
+                    <p>Many students face interruptions in their studies due to uncertainty about scholarship payments</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-icon">🏛️</div>
+                    <h3>Administrative Burden</h3>
+                    <p>Government departments face challenges in disbursing scholarships efficiently to thousands of students</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Steps to Enable DBT -->
+    <section id="steps" class="steps-section">
+        <div class="container">
+            <h2 class="section-title">How to Enable DBT on Your Account</h2>
+            <p class="section-subtitle">Follow these simple steps to make your account scholarship-ready</p>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Visit Your Bank</h3>
+                    <p>Go to the branch where you have your bank account. Carry your Aadhaar card and passbook</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Request DBT Enablement</h3>
+                    <p>Ask the bank officer to enable DBT (Direct Benefit Transfer) on your account through NPCI mapping</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Submit Documents</h3>
+                    <p>Provide your Aadhaar card photocopy and fill out the DBT enrollment form provided by the bank</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Get Confirmation</h3>
+                    <p>Ask for written confirmation or receipt that your account has been registered for DBT</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>Verify Online</h3>
+                    <p>Check your DBT status online at pfms.nic.in using your Aadhaar number after 48 hours</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3>Keep Mobile Active</h3>
+                    <p>Ensure your registered mobile number is active to receive SMS alerts about scholarship credits</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+        <div class="container">
+            <h2 class="section-title">Comprehensive Solutions</h2>
+            <p class="section-subtitle">Multiple approaches to ensure every student benefits</p>
+
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">📱</div>
+                    <h3>Digital Awareness Campaign</h3>
+                    <p>Leveraging technology to reach maximum students</p>
+                    <ul>
+                        <li>WhatsApp groups for schools and colleges</li>
+                        <li>SMS campaigns to registered students</li>
+                        <li>Social media awareness posts</li>
+                        <li>YouTube tutorial videos in regional languages</li>
+                        <li>Mobile app notifications</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">🏫</div>
+                    <h3>Educational Institutions</h3>
+                    <p>Making schools and colleges partners in awareness</p>
+                    <ul>
+                        <li>Mandatory sessions in parent-teacher meetings</li>
+                        <li>Notice board displays with clear instructions</li>
+                        <li>Student counseling for DBT enablement</li>
+                        <li>Regular verification drives in colleges</li>
+                        <li>Campus banking facilitation camps</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">🏘️</div>
+                    <h3>Grassroots Outreach</h3>
+                    <p>Reaching students at the village level</p>
+                    <ul>
+                        <li>Gram Panchayat notice boards with posters</li>
+                        <li>Village meetings and awareness sessions</li>
+                        <li>CSC (Common Service Center) assistance</li>
+                        <li>Local language pamphlets distribution</li>
+                        <li>Community leaders as ambassadors</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">🏦</div>
+                    <h3>Banking Support</h3>
+                    <p>Making DBT enablement easier at banks</p>
+                    <ul>
+                        <li>Dedicated DBT helpdesks at branches</li>
+                        <li>Special camp days for students</li>
+                        <li>Fast-track processing for scholarship accounts</li>
+                        <li>Online appointment booking system</li>
+                        <li>Mobile banking vans in remote areas</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card">
+                    <div class="solution-icon">🎯</div>
+                    <h3>Targeted Interventions</h3>
+                    <p>Special focus on vulnerable groups</p>
+                    <ul>
+                        <li>SC/ST student database verification</li>
+                        <li>Personal follow-up for unlinked accounts</li>
+                        <li>Regional language support materials</li>
+                        <li>Special drives in tribal areas</li>
+                        <li>Collaboration with NGOs working in education</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Contribution Section -->
+    <section class="contribution-section" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 80px 5%;">
+        <div class="container">
+            <h2 class="section-title">Community Contributions Wall</h2>
+            <p class="section-subtitle">Share your awareness efforts and inspire others! Organizations, Panchayats, Schools - upload photos of your DBT awareness activities</p>
+
+            <!-- Upload Section -->
+            <div class="upload-section" style="max-width: 700px; margin: 3rem auto; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.1);">
+                <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark);">📤 Share Your Awareness Activity</h3>
+                
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Organization/Panchayat Name *</label>
+                    <input type="text" placeholder="Enter your organization name" style="width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Location (Village/City, District, State) *</label>
+                    <input type="text" placeholder="e.g., Raipur, Chhattisgarh" style="width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Activity Type *</label>
+                    <select style="width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                        <option>Poster Display on Notice Board</option>
+                        <option>Video Screening at Gram Panchayat</option>
+                        <option>School Assembly Awareness Session</option>
+                        <option>Parent-Teacher Meeting Discussion</option>
+                        <option>Community Hall Presentation</option>
+                        <option>Banking Camp Organized</option>
+                        <option>Other Awareness Activity</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Brief Description *</label>
+                    <textarea placeholder="Describe your awareness activity (e.g., 'Displayed DBT awareness posters at our Gram Panchayat office, reached 500+ villagers')" style="width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem; min-height: 100px; font-family: inherit;"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Upload Photo/Video *</label>
+                    <div style="border: 3px dashed #cbd5e1; border-radius: 10px; padding: 2rem; text-align: center; background: var(--light); cursor: pointer;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📸</div>
+                        <p style="color: var(--gray); margin-bottom: 0.5rem;">Click to upload or drag and drop</p>
+                        <small style="color: var(--gray);">Images (JPG, PNG) or Videos (MP4) up to 10MB</small>
+                        <input type="file" accept="image/*,video/*" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Contact Email (Optional)</label>
+                    <input type="email" placeholder="your@email.com" style="width: 100%; padding: 1rem; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1rem;">
+                </div>
+
+                <button class="btn" style="width: 100%; background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 1.2rem; font-size: 1.1rem;">
+                    🎉 Submit Contribution
+                </button>
+
+                <p style="text-align: center; color: var(--gray); margin-top: 1rem; font-size: 0.9rem;">
+                    Your contribution will be reviewed and published within 24 hours
+                </p>
+            </div>
+
+            <!-- Contributions Gallery -->
+            <h3 style="text-align: center; margin: 4rem 0 2rem; font-size: 2rem; color: var(--dark);">🌟 Recent Contributions</h3>
+
+            <div class="contributions-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                
+                <!-- Contribution Card 1 -->
+                <div class="contribution-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s;">
+                    <div class="contribution-image" style="width: 100%; height: 250px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                        🏫
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4 style="color: var(--dark); margin-bottom: 0.5rem; font-size: 1.3rem;">Government High School, Raipur</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: 0.5rem;">📍 Raipur, Chhattisgarh</p>
+                        <p style="color: var(--info); font-size: 0.9rem; margin-bottom: 1rem;">🎯 School Assembly Awareness Session</p>
+                        <p style="color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem;">
+                            Conducted DBT awareness session during morning assembly. Explained the difference between Aadhaar-linked and DBT-enabled accounts to 800+ students. Distributed pamphlets and showed educational video.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 2px solid var(--light);">
+                            <span style="color: var(--gray); font-size: 0.9rem;">2 days ago</span>
+                            <button class="like-btn" style="background: none; border: 2px solid var(--primary); color: var(--primary); padding: 0.6rem 1.5rem; border-radius: 25px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s;">
+                                <span style="font-size: 1.2rem;">👍</span>
+                                <span class="like-count">142</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contribution Card 2 -->
+                <div class="contribution-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s;">
+                    <div class="contribution-image" style="width: 100%; height: 250px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                        🏘️
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4 style="color: var(--dark); margin-bottom: 0.5rem; font-size: 1.3rem;">Gram Panchayat Kharora</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: 0.5rem;">📍 Kharora, Raipur District</p>
+                        <p style="color: var(--info); font-size: 0.9rem; margin-bottom: 1rem;">🎯 Poster Display on Notice Board</p>
+                        <p style="color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem;">
+                            Displayed multilingual DBT awareness posters at Panchayat Bhawan notice board and community center. Organized village meeting where 200+ families learned about DBT enablement process.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 2px solid var(--light);">
+                            <span style="color: var(--gray); font-size: 0.9rem;">5 days ago</span>
+                            <button class="like-btn" style="background: none; border: 2px solid var(--primary); color: var(--primary); padding: 0.6rem 1.5rem; border-radius: 25px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s;">
+                                <span style="font-size: 1.2rem;">👍</span>
+                                <span class="like-count">98</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contribution Card 3 -->
+                <div class="contribution-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s;">
+                    <div class="contribution-image" style="width: 100%; height: 250px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                        🏦
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4 style="color: var(--dark); margin-bottom: 0.5rem; font-size: 1.3rem;">Youth Welfare NGO Durg</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: 0.5rem;">📍 Durg, Chhattisgarh</p>
+                        <p style="color: var(--info); font-size: 0.9rem; margin-bottom: 1rem;">🎯 Banking Camp Organized</p>
+                        <p style="color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem;">
+                            Organized DBT enablement camp with SBI branch. Helped 150+ SC/ST students get their accounts DBT-enabled on the spot. Provided one-on-one guidance and verification support.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 2px solid var(--light);">
+                            <span style="color: var(--gray); font-size: 0.9rem;">1 week ago</span>
+                            <button class="like-btn" style="background: none; border: 2px solid var(--primary); color: var(--primary); padding: 0.6rem 1.5rem; border-radius: 25px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s;">
+                                <span style="font-size: 1.2rem;">👍</span>
+                                <span class="like-count">267</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contribution Card 4 -->
+                <div class="contribution-card" style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.3s;">
+                    <div class="contribution-image" style="width: 100%; height: 250px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                        🎥
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4 style="color: var(--dark); margin-bottom: 0.5rem; font-size: 1.3rem;">District Education Office Bilaspur</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem; margin-bottom: 0.5rem;">📍 Bilaspur, Chhattisgarh</p>
+                        <p style="color: var(--info); font-size: 0.9rem; margin-bottom: 1rem;">🎯 Video Screening at Community Hall</p>
+                        <p style="color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem;">
+                            Screened DBT awareness video at district community hall during scholarship application week. Reached 500+ students and parents. Distributed step-by-step guides in Hindi and local dialect.
+                        </p>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 2px solid var(--light);">
+                            <span style="color: var(--gray); font-size: 0.9rem;">1 week ago</span>
+                            <button class="like-btn" style="background: none; border: 2px solid var(--primary); color: var(--primary); padding: 0.6rem 1.5rem; border-radius: 25px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s;">
+                                <span style="font-size: 1.2rem;">👍</span>
+                                <span class="like-count">185</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Impact Statistics -->
+            <div class="impact-stats" style="margin-top: 4rem; background: white; padding: 3rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark); font-size: 1.8rem;">📊 Community Impact</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center;">
+                    <div>
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--primary);">247</div>
+                        <p style="color: var(--gray); font-size: 1.1rem;">Organizations Contributing</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--success);">1,543</div>
+                        <p style="color: var(--gray); font-size: 1.1rem;">Awareness Activities</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--warning);">85,000+</div>
+                        <p style="color: var(--gray); font-size: 1.1rem;">Students Reached</p>
+                    </div>
+                    <div>
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--info);">12,450</div>
+                        <p style="color: var(--gray); font-size: 1.1rem;">Total Likes & Support</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Awareness Channels -->
+    <section id="awareness" class="awareness-section">
+        <div class="container">
+            <h2 class="section-title">Awareness Channels</h2>
+            <p class="section-subtitle">Multiple touchpoints to reach every student</p>
+
+            <div class="channels-grid">
+                <div class="channel-card">
+                    <div class="channel-icon">📢</div>
+                    <h4>Gram Panchayat Boards</h4>
+                    <p>Village-level notice boards with posters in local languages</p>
